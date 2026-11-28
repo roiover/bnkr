@@ -197,10 +197,10 @@ const handleFileChange = async (event) => {
   const handleDrop = (event) => {
     event.preventDefault();
     const droppedFiles = Array.from(event.dataTransfer.files);
-    if (droppedFiles.length + files.length <= 10) {
+    if (droppedFiles.length + files.length <= 30) {
       setFiles((prevFiles) => [...prevFiles, ...droppedFiles]);
     } else {
-      alert('You can only upload a maximum of 10 files.');
+      alert('You can only upload a maximum of 30 files.');
     }
   };
   
@@ -429,8 +429,8 @@ const handleUpload = async () => {
                         <div class="social">
                             <a href="#" onClick={(e) => {
     e.preventDefault();
-    navigator.clipboard.writeText('support@photobunker.pro').then(() => {
-      alert('E-mail copied to clipboard!');
+    navigator.clipboard.writeText('info@photobunker.pro').then(() => {
+      alert('E-mail info@photobunker.pro скопирован!');
     });
   }} class="btn btn-primary btn-icon active">
                                 <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -728,8 +728,8 @@ const handleUpload = async () => {
                 <div class="social">
                     <a href="#" onClick={(e) => {
     e.preventDefault();
-    navigator.clipboard.writeText('support@photobunker.pro').then(() => {
-      alert('E-mail copied to clipboard!');
+    navigator.clipboard.writeText('info@photobunker.pro').then(() => {
+      alert('E-mail info@photobunker.pro скопирован!');
     });
   }} class="btn btn-primary btn-icon active">
                         <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -747,6 +747,7 @@ const handleUpload = async () => {
             </div>
             <div class="footer-bot">
                 <span>Бесплатное хранилище нового поколения для ваших медиафайлов</span>
+                                <span> Связь: info@photobunker.pro</span>
                 <span>All rights reserved</span>
             </div>
         </footer>
