@@ -124,7 +124,7 @@ switch (period) {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoadingx(false);
-    }, 00); // Simulate a 3-second page load
+    }, 3000); // Simulate a 3-second page load
 
     return () => clearTimeout(timer); // Cleanup timer
   }, []);
