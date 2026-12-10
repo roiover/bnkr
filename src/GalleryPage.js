@@ -104,39 +104,46 @@ const GalleryPage = () => {
       });
     };
 
-    const handleModals = () => {
-      document.querySelectorAll('[data-modal]').forEach((button) => {
-        button.addEventListener('click', () => {
-          const modalId = button.getAttribute('data-modal');
-          const modal = document.getElementById(modalId);
-          const imgSrc = button.getAttribute('data-img');
-          const img = modal?.querySelector('.modal-body-img img');
+const handleModals = () => {
+  document
+    .querySelectorAll('[data-modal]:not([data-modal="modal-gallery"])')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const modalId = button.getAttribute('data-modal');
+        const modal = document.getElementById(modalId);
+        const imgSrc = button.getAttribute('data-img');
+        const img = modal?.querySelector('.modal-body-img img');
 
-          if (img && imgSrc) img.src = imgSrc;
+        if (img && imgSrc) img.src = imgSrc;
 
-          modal?.classList.add('active');
-          body.style.overflow = 'hidden';
-        });
+        modal?.classList.add('active');
+        body.style.overflow = 'hidden';
       });
+    });
 
-      document.querySelectorAll('.close').forEach((button) => {
-        button.addEventListener('click', () => {
-          const modalId = button.getAttribute('data-modal-close');
-          const modal = document.getElementById(modalId);
-          modal?.classList.remove('active');
+  document
+    .querySelectorAll('.close:not([data-modal-close="modal-gallery"])')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const modalId = button.getAttribute('data-modal-close');
+        const modal = document.getElementById(modalId);
+
+        modal?.classList.remove('active');
+        body.style.overflow = 'auto';
+      });
+    });
+
+  document
+    .querySelectorAll('.modal:not(#modal-gallery)')
+    .forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
           body.style.overflow = 'auto';
-        });
+        }
       });
-
-      document.querySelectorAll('.modal').forEach((modal) => {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) {
-            modal.classList.remove('active');
-            body.style.overflow = 'auto';
-          }
-        });
-      });
-    };
+    });
+};
 
     const handleDocumentClick = () => {
       document.addEventListener('click', closeAllSelect);
@@ -200,6 +207,32 @@ const GalleryPage = () => {
     handleDocumentClick();
   }, [jsonUrl]);
 
+    fetchData();
+    handleDropdowns();
+    handleModals();
+    handleDocumentClick();
+  }, [jsonUrl]);
+
+  // Image zoom modal
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setSelectedImage(null);
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [selectedImage]);
 
 if (filesDeleted) {
     return (
@@ -450,12 +483,12 @@ if (filesDeleted) {
         </button>
        </div>
        <div
-        className="file-img"
-        data-img={url}
-        data-modal="modal-gallery"
-      >
-        <img src={url} alt={`Preview ${index}`} />
-      </div>
+  className="file-img"
+  onClick={() => setSelectedImage(url)}
+  style={{ cursor: "zoom-in" }}
+>
+  <img src={url} alt={`Preview ${index}`} />
+</div>
       </div>
           ))}
       
@@ -526,13 +559,24 @@ if (filesDeleted) {
    </span>
   </div>
  </footer>
- <div className="modal" id="modal-gallery">
+ <div
+  className={`modal ${selectedImage ? "active" : ""}`}
+  id="modal-gallery"
+  onClick={(e) => {
+    if (e.target === e.currentTarget) {
+      setSelectedImage(null);
+    }
+  }}
+>
   <div className="modal-content card">
    <div className="modal-head --b-bottom">
     <span>
      Image1.jpeg
     </span>
-    <button className="btn close" data-modal-close="modal-gallery">
+    <button
+  className="btn close"
+  onClick={() => setSelectedImage(null)}
+>
      <svg fill="none" height="24" viewbox="0 0 24 24" width="24">
       <path d="M4 4L19.9999 19.9999" stroke="#F5F4F3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
       </path>
@@ -543,7 +587,17 @@ if (filesDeleted) {
    </div>
    <div className="modal-body">
     <div className="modal-body-img">
-     <img src="/assets/img/mocks/2.jpg" alt="Gallery image"/>
+     {selectedImage && (
+  <img
+    src={selectedImage}
+    alt="Gallery image"
+    style={{
+      maxWidth: "90vw",
+      maxHeight: "80vh",
+      objectFit: "contain"
+    }}
+  />
+)}
     </div>
     <div className="btn-prev">
      <svg fill="none" height="18" viewbox="0 0 18 18" width="18">
