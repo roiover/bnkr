@@ -207,11 +207,6 @@ const handleModals = () => {
     handleDocumentClick();
   }, [jsonUrl]);
 
-    fetchData();
-    handleDropdowns();
-    handleModals();
-    handleDocumentClick();
-  }, [jsonUrl]);
 
   // Image zoom modal
   useEffect(() => {
